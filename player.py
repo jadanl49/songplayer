@@ -1,44 +1,49 @@
 import pygame
 import tkinter as tk
+from PIL import Image
+
+
+playlist = [
+    {
+        "title": "MASHA FUNK",
+        "artist": "MASHA",
+        "album": "MASHABOMBASTICPHONKCOLLETION",
+        "file": "songs/song1.mp3",
+        "art": "art/song1.jpg",
+    },
+    {
+        "title": "OLD TOWN ROAD",
+        "artist": "LIL NAS X",
+        "album": "7",
+        "file": "songs/song2.mp3",
+        "art": "art/song2.jpg",
+    },
+    {
+        "title": "JENSEN HUANG PHONK",
+        "artist": "MRLEATHERJACKET^3",
+        "album": "4BADDIES ",
+        "file": "songs/song3.mp3",
+        "art": "art/song3.png",
+    },
+]
 
 window = tk.Tk()
 window.geometry("300x200")
 window.title("Song player")
 
 
-def songclick():
-    list = tk.Frame(window)
-    list.pack(pady=10)
-    tk.Label(window, bg="white").pack(fill="x")
-    tk.Label(window, bg="white").pack(fill="both", expand=True)
-    tk.Label(window, bg="white").pack(fill="x")
-
-    button_row = tk.Frame(window)
-    button_row.pack(pady=10)
-
-    tk.Button(button_row, text="Continue").pack(side="left", padx=5)
-    tk.Button(button_row, text="Pause").pack(side="left", padx=5)
-    window.mainloop()
+def main():
+    pygame.init()
     pygame.mixer.init()
-    pygame.mixer.music.load()
-    pygame.mixer.music.play()
-    pygame.mixer.music.set_volume(10)
-
-button_row = tk.Frame(window)
-button_row.pack(pady=10)
-
-tk.Button(button_row, text="Die For You - The Weeknd", command = songclick).pack(side="top", padx=5)
-tk.Button(button_row, text="Continue").pack(side="bottom", padx=5)
-tk.Button(button_row, text="Pause").pack(side= "bottom", padx=5)
-
-tk.Label(window, bg = "white").pack(fill = "both")
+    pygame.display.set_mode((300, 400))
+    pygame.display.set_caption("Song Player")
 
 window.mainloop()
 
 
 
-
-
+if __name__ == "__main__":
+    main()
 
 
 
