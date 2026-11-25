@@ -3,7 +3,7 @@ from PIL import Image
 
 playlist = [
     {
-        "name": "Annoying Alarm",
+        "name": "Annoying Alar",
         "file": 'CLOCK.ogg',
         "image": 'alarm.png'
     },
@@ -57,4 +57,15 @@ while True:
     else:
         pygame.mixer.music.stop()
         break
-    
+
+
+
+
+
+    import pygame
+import tkinter as tk
+
+window = tk.Tk()
+window.geometry("300x200")
+window.title("Song player")
+
