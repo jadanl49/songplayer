@@ -21,7 +21,7 @@ playlist = [
     {
         "title": "JENSEN HUANG PHONK",
         "artist": "MRLEATHERJACKET^3",
-        "album": "4BADDIES ",
+        "album": "CHINESESPY ",
         "file": "songs/song3.mp3",
         "art": "art/song3.png",
     },
@@ -34,7 +34,8 @@ window.geometry("300x200")
 window.title("Song player")
 background = (255, 182, 193)
 text = (255, 255, 255)
-masha = pygame.image.load(os.path.join("song1.jpg"))
+masha = pygame.image.load(os.path.join("assets", "song1.jpg")).convert()
+pygame.image.open(masha)
 
 
 
@@ -43,7 +44,7 @@ def main():
     pygame.mixer.init()
     pygame.display.set_mode((300, 400))
     pygame.display.set_caption("Song Player")
-    pygame.image.load(masha)
+    
 window.mainloop()
 
 
