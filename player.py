@@ -28,22 +28,22 @@ playlist = [
 ]
 
 
-HomeScreen = "song1.jpg"
-window = tk.Tk()
-window.geometry("300x200")
-window.title("Song player")
-background = (255, 182, 193)
-text = (255, 255, 255)
 def main():
     pygame.init()
     pygame.mixer.init()
-    pygame.display.set_mode((300, 400))
+    screen = pygame.display.set_mode((300, 400))
     pygame.display.set_caption("Song Player")
     art_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), playlist[0]["art"])
     masha = pygame.image.load(art_path).convert()
-    pygame.image.load(masha)
-    
-window.mainloop()
+
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+        pygame.display.flip()
+
+    pygame.quit()
 
 
 
