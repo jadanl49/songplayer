@@ -34,16 +34,14 @@ window.geometry("300x200")
 window.title("Song player")
 background = (255, 182, 193)
 text = (255, 255, 255)
-masha = pygame.image.load(os.path.join("assets", "song1.jpg")).convert()
-pygame.image.open(masha)
-
-
-
 def main():
     pygame.init()
     pygame.mixer.init()
     pygame.display.set_mode((300, 400))
     pygame.display.set_caption("Song Player")
+    art_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), playlist[0]["art"])
+    masha = pygame.image.load(art_path).convert()
+    pygame.image.load(masha)
     
 window.mainloop()
 
