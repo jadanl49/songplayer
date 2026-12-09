@@ -33,11 +33,20 @@ def main():
     pygame.mixer.init()
     screen = pygame.display.set_mode((300, 400))
     pygame.display.set_caption("Song Player")
-    art_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), playlist[0]["art"])
-    masha = pygame.image.load(art_path).convert()
+    window = tk.Tk()
+    tk.Label(window, bg = "white").pack(fill = "both")
+
 
     running = True
     while running:
+
+
+
+
+
+
+
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -50,12 +59,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
-
-
-
-
