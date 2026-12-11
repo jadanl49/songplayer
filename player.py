@@ -27,6 +27,10 @@ playlist = [
     },
 ]  
 
+
+window = tk.Tk()
+window.geometry("600x600")
+window.title("Song player")
 pygame.init()
 pygame.mixer.init()
 for i in range(len(playlist)):
@@ -67,13 +71,6 @@ def main():
 
     running = True
     while running:
-
-
-
-
-
-
-
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
