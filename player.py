@@ -74,7 +74,12 @@ button_row.pack(pady=10)
 tk.Button(button_row, text="Pause", command=pause_song).pack(side="left", padx=5)
 tk.Button(button_row, text="Play", command=play_song).pack(side="left", padx=5)
 
+bu_row = tk.Frame(window)
+bu_row.pack(pady=10)
+tk.Button(bu_row, text="Continue", command = play_song).pack(side="bottom", padx=5)
+tk.Button(bu_row, text="Pause", command = pause_song).pack(side= "bottom", padx=5)
 
+tk.Button(bu_row, text="Die For You - The Weeknd", command = [play_song]).pack(side="top", padx=5)
 
 
 
