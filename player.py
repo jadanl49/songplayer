@@ -31,6 +31,14 @@ playlist = [
 window = tk.Tk()
 window.geometry("600x600")
 window.title("Song player")
+
+def py():
+    pygame.mixer.music.load("Die For You.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(1.0)
+
+
+
 pygame.init()
 pygame.mixer.init()
 for i in range(len(playlist)):
@@ -84,3 +92,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
