@@ -1,4 +1,4 @@
-import pygame, os
+import pygame
 import tkinter as tk
 from PIL import Image
 
@@ -32,31 +32,9 @@ window = tk.Tk()
 window.geometry("600x600")
 window.title("Song player")
 
-def py():
-    pygame.mixer.music.load("Die For You.mp3")
-    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
-    pygame.mixer.music.set_volume(1.0)
-
-
-
 pygame.init()
 pygame.mixer.init()
-for i in range(len(playlist)):
-    print(playlist[i]["title"])
 
-found = False
-choice = input("What song do you want to start with?")
-
-for i in range(len(playlist)):
-    if choice in playlist[i]["title"]:
-        pygame.mixer.music.load(playlist[i]["file"])
-        pygame.mixer.music.play(1)
-        im = Image.open(playlist[i]["art"])
-        im.show()
-        found = True
-        song = i
-if found == False:
-    print(f"No song was found with the name: {choice}")
 
 """ def prep():
     pygame.mixer.music.load("song1.mp3")
@@ -94,3 +72,72 @@ if __name__ == "__main__":
     main()
 
 
+import pygame
+from PIL import Image, ImageTk
+import tkinter as tk
+
+window = tk.Tk()
+window.geometry("600x600")
+window.title("Song player")
+
+pygame.mixer.init()
+img_store = tk.Label(window, bg = "white")
+img_store.pack(fill = "both", expand = "True")
+def songclick():
+    pygame.mixer.music.load("Die For You.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(10)
+
+    pic = Image.open("WeekndAlbum.jpg")
+    pic = pic.resize((250, 250))
+    img = ImageTk.PhotoImage(pic)
+    img_store.config(image=img)
+    img_store.image = img
+
+
+
+def songbutton():
+    pygame.mixer.music.load("Starboy.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(10)
+
+    pic = Image.open("WeekndAlbum.jpg")
+    pic = pic.resize((250, 250))
+    img = ImageTk.PhotoImage(pic)
+    img_store.config(image=img)
+    img_store.image = img
+
+
+
+
+def songhook():
+    pygame.mixer.music.load("Save Your Tears.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(10)
+
+    pic = Image.open("The_Weeknd_cover.png")
+    pic = pic.resize((250, 250))
+    img = ImageTk.PhotoImage(pic)
+    img_store.config(image=img)
+    img_store.image = img
+
+
+
+
+
+def pause_song():
+    pygame.mixer.music.pause()
+def play_song():
+    pygame.mixer.music.unpause()
+
+bu_row = tk.Frame(window)
+bu_row.pack(pady=10)
+tk.Button(bu_row, text="Continue", command = play_song).pack(side="bottom", padx=5)
+tk.Button(bu_row, text="Pause", command = pause_song).pack(side= "bottom", padx=5)
+
+tk.Button(bu_row, text="Die For You - The Weeknd", command = songclick).pack(side="top", padx=5)
+tk.Button(bu_row, text="Starboy - The Weeknd", command = songbutton).pack(side="top", padx=5)
+tk.Button(bu_row, text="Save Your Tears - The Weeknd", command = songhook).pack(side="top", padx=5)
+tk.Label(window, bg = "white").pack(fill = "both")
+
+window.mainloop()
