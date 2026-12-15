@@ -2,13 +2,10 @@ import os
 import pygame
 from PIL import Image, ImageTk
 import tkinter as tk
-
 folder = os.path.dirname(os.path.abspath(__file__))
-
 window = tk.Tk()
 window.geometry("400x620")
 window.title("Song player")
-
 pygame.mixer.init()
 img_store = tk.Label(window, bg="white")
 img_store.pack(fill="both", expand=True)
