@@ -44,7 +44,7 @@ def song3():
     img = ImageTk.PhotoImage(pic)
     img_store.config(image=img)
     img_store.image = img
-
+def skip():
 
 
 
@@ -55,5 +55,6 @@ tk.Button(bu_row, text="OLD TOWN ROAD - LIL NAS X", command=song2).pack(side="to
 tk.Button(bu_row, text="JENSEN HUANG PHONK - MRLEATHERJACKET^3", command=song3).pack(side="top")
 tk.Button(bu_row, text="Pause", command=pause_song).pack(side="top", padx=5)
 tk.Button(bu_row, text="Continue", command=play_song).pack(side="top", padx=5)
+tk.Button(bu_row, text="Skip", command=skip).pack(side="top")
 
 window.mainloop()
