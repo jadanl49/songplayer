@@ -2,10 +2,13 @@ import os
 import pygame
 from PIL import Image, ImageTk
 import tkinter as tk
+
 folder = os.path.dirname(os.path.abspath(__file__))
+
 window = tk.Tk()
 window.geometry("400x620")
 window.title("Song player")
+
 pygame.mixer.init()
 img_store = tk.Label(window, bg="white")
 img_store.pack(fill="both", expand=True)
@@ -14,7 +17,7 @@ img_store.pack(fill="both", expand=True)
 def song1():
     pygame.mixer.music.load(os.path.join(folder, "songs/song1.mp3"))
     pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
-    pygame.mixer.music.set_volume(1.0)
+    pygame.mixer.music.set_volume(1.0)  
 
     pic = Image.open(os.path.join(folder, "art/song1.jpg"))
     pic = pic.resize((250, 250))
