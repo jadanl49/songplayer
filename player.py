@@ -13,13 +13,13 @@ pygame.mixer.init()
 img_store = tk.Label(window, bg="white")
 img_store.pack(fill="both", expand=True)
 
-current_song = 0
+
 songs = [
     ("songs/song1.mp3", "art/song1.jpg", (250, 250)),
     ("songs/song2.mp3", "art/song2.jpg", (250, 250)),
     ("songs/song3.mp3", "art/song3.jpg", (350, 250))
 ]
-
+current_song = 0
 def pause_song():
     pygame.mixer.music.pause()
 def play_song(): 
